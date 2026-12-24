@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陶笛編曲模組</title>
+<style>
+body{font-family:sans-serif;background:#0f3d2e;color:#222;margin:0;padding:16px}
+main{max-width:760px;margin:auto;background:#fff8ec;border-radius:20px;padding:20px}
+h1{text-align:center;margin-bottom:6px}
+h2{margin:28px 0 4px;color:#0f3d2e}
+.desc{color:#555;margin:0 0 8px;font-size:16px;line-height:1.5}
+label{font-weight:bold;display:block;margin-top:14px}
+input,select,textarea{width:100%;padding:12px;font-size:18px;border-radius:10px;border:1px solid #aaa;box-sizing:border-box;background:#fff}
+button{width:100%;padding:16px;font-size:20px;background:#1466c3;color:#fff;border:0;border-radius:12px;margin-top:20px}
+.range{background:#eef6f0;border-radius:12px;padding:12px;line-height:1.7;font-size:16px}
+hr{margin:32px 0 0;border:0;border-top:2px solid #d8c9a8}
+</style></head><body><main>
+<h1>🎵 陶笛編曲模組</h1>
+<p>照下面六項填，送出後複製文字傳給小豬編曲。不懂的選「小豬設計／評估」就可以。</p>
+
+<h2>1. 原曲譜</h2>
+<p class="desc">簡譜或MusicXML，旋律逐音正確，我不用猜。</p>
+<label>原曲譜方式</label>
+<select id="原曲譜方式"><option>簡譜文字</option><option>上傳XML／MusicXML／MXL檔</option><option>上傳PDF檔</option><option>哼唱錄音</option><option>請小豬查正確旋律逐音核對</option></select>
+<label>上傳原曲譜（XML／MusicXML／MXL／PDF）</label>
+<input id="原曲譜檔案" type="file" accept=".xml,.musicxml,.mxl,.pdf">
+<label>簡譜／原曲譜說明</label>
+<textarea id="原曲譜內容" rows="4" placeholder="貼簡譜，例：5. 5 6 1 | 2 1 2 3-"></textarea>
+
+<h2>2. 參考錄音</h2>
+<p class="desc">你想要的感覺那一版，我照它的起伏編。</p>
+<label>想要的感覺</label>
+<select id="想要的感覺"><option>溫暖抒情</option><option>查爾達斯慢快張力</option><option>古典交響</option><option>流行節奏</option><option>輕快活潑</option><option>莊嚴大氣</option><option>懷舊</option><option>俏皮</option><option>其他（寫在下面）</option></select>
+<label>上傳參考音檔（MP3／WAV／M4A）</label>
+<input id="參考音檔" type="file" accept=".mp3,.wav,.m4a,audio/*">
+<label>參考錄音連結／說明</label>
+<input id="參考錄音說明" placeholder="參考連結，或說明想要哪種起伏感覺">
+
+<h2>3. 結構</h2>
+<p class="desc">起承轉合怎麼走、哪段快哪段慢、間奏幾小節。</p>
+<label>結構安排</label>
+<select id="結構安排"><option>小豬設計起承轉合</option><option>前奏＋主題＋變奏＋尾奏</option><option>照原曲結構</option><option>慢—快—慢</option><option>快—慢—快</option><option>組曲銜接</option><option>其他（寫在下面）</option></select>
+<label>間奏長度</label>
+<select id="間奏長度"><option>8小節完整銜接</option><option>4小節</option><option>不要間奏</option><option>小豬設計</option></select>
+<label>結構補充</label>
+<textarea id="結構補充" rows="3" placeholder="哪段快、哪段慢，或選小豬設計就不用填"></textarea>
+
+<h2>4. 風格</h2>
+<p class="desc">查爾達斯、孟德爾頌、流行，哪段用哪種。</p>
+<label>主要風格</label>
+<select id="主要風格"><option>查爾達斯</option><option>孟德爾頌無言歌</option><option>莫札特</option><option>舒伯特</option><option>流行</option><option>爵士</option><option>國樂</option><option>小豬建議</option></select>
+<label>哪段用哪種風格</label>
+<textarea id="風格分配" rows="3" placeholder="例：前奏查爾達斯、其中一段流行快板；不懂可寫小豬設計"></textarea>
+
+<h2>5. 編制音域</h2>
+<p class="desc">你已經給了，照新表。</p>
+<div class="range">
+3AC：C4–A6<br>
+3AG：G3–E6<br>
+3AF：F3–D6<br>
+3BC：C3–A5<br>
+2BG：G2–G3<br>
+BBC：C2–C3
+</div>
+<label>編制</label>
+<select id="編制"><option>全陶笛7聲部（3AC×2／3AG／3AF／3BC／2BG／BBC）</option><option>小編制4聲部</option><option>大編制多人</option><option>原聲部不變＋延伸多聲部</option><option>小豬建議</option></select>
+<label>編制補充</label>
+<input id="編制補充" placeholder="各聲部人數，或其他編制需求">
+
+<h2>6. 亮點位置</h2>
+<p class="desc">高潮放哪、尾奏要什麼效果。</p>
+<label>亮點安排</label>
+<select id="亮點安排"><option>小豬設計</option><option>前奏長音爬音</option><option>中段快板高潮</option><option>尾奏衝刺驚喜</option><option>全部都要</option><option>其他（寫在下面）</option></select>
+<label>亮點補充</label>
+<textarea id="亮點補充" rows="3" placeholder="高潮放哪、尾奏想要什麼效果；不懂可寫小豬設計"></textarea>
+
+<hr>
+<h2>補充</h2>
+<label>曲名</label><input id="曲名" placeholder="例：望春風">
+<label>調性</label>
+<select id="調性"><option>小豬評估（旋律明亮優先）</option><option>C大調</option><option>F大調</option><option>G大調</option><option>照原調</option></select>
+<label>演奏場合</label>
+<select id="演奏場合"><option>音樂會</option><option>比賽</option><option>教學</option><option>節慶</option><option>其他</option></select>
+<label>演奏人數／程度</label>
+<select id="演奏人數程度"><option>樂團</option><option>進階</option><option>初學</option><option>其他</option></select>
+<label>曲長目標</label>
+<select id="曲長目標"><option>小豬設計</option><option>約3分鐘</option><option>約5分鐘</option><option>完整長版</option><option>其他</option></select>
+<label>前奏／尾奏</label>
+<select id="前奏尾奏"><option>前奏尾奏都要</option><option>只要前奏</option><option>只要尾奏</option><option>都不要</option><option>小豬設計</option></select>
+<label>主旋律不可改的段落</label>
+<input id="不可改段落" placeholder="沒有可留空">
+<label>交付格式</label>
+<select id="交付格式"><option>MusicXML＋試聽＋上測試曲庫＋備份雲端</option><option>MusicXML</option><option>試聽</option><option>上測試曲庫</option><option>備份雲端</option></select>
+<label>期限</label>
+<select id="期限"><option>不急</option><option>一週內</option><option>三天內</option><option>其他（寫備註）</option></select>
+<label>備註</label><textarea id="備註" rows="3"></textarea>
+
+<button onclick="gen()">送出產生編曲申請</button>
+<textarea id="out" rows="14" placeholder="結果在這裡"></textarea>
+<button onclick="navigator.clipboard.writeText(out.value);alert('已複製')">複製文字</button>
+<button onclick="dl()">下載JSON</button>
+
+<script>
+function data(){
+  const o={};
+  document.querySelectorAll('input,select,textarea').forEach(e=>{
+    if(!e.id||e.id==='out')return;
+    o[e.id]=(e.type==='file')?(e.files[0]?e.files[0].name:'（未上傳，檔案請另傳）'):e.value;
+  });
+  return o;
+}
+function gen(){
+  const o=data();
+  out.value='陶笛編曲申請\n\n'+Object.entries(o).map(([k,v])=>k+'：'+v).join('\n');
+}
+function dl(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));
+  a.download='編曲申請.json';a.click();
+}
+</script>
+</main></body></html>
